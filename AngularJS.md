@@ -7,66 +7,65 @@
 单向绑定（ng-bind）和双向绑定（ng-moudel）
 下面实例中的 {{ clock.now  }} 表达式是一个 AngularJS 数据绑定表达式。也可通过ng-moudel绑定数据，例如ng-model="firstName" 
 
-
-```<!--时钟案例-->```
-```<!DOCTYPE html>```
-```<html ng-app>```
-```<head>```
-    ```<meta charset="UTF-8">```
-    ```<title>Title</title>```
-    ```<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.0-rc.2/angular.js"></script>```
-```</head>```
-```<body>```
-```<div ng-controller="MyController">```
-    ```<h1>Hello {{ clock.now  }}!</h1>```
-```</div>```
-```<script type="text/javascript">```
-    ```function MyController($scope) {```
-        ```$scope.clock = {```
-            ```now:new Date()```
-        ```};```
-        ```var updateClock = function() {```
-            ```$scope.clock.now = new Date();```
-        ```};```
-        ```setInterval(function() {```
-            ```$scope.$apply(updateClock);```
-        ```}, 1000);```
-        ```updateClock();```
-    ```};```
-```</script>```
-```</body>```
-```</html>```
+```
+<!DOCTYPE html>
+<html ng-app>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.0-rc.2/angular.js"></script>
+</head>
+<body>
+<div ng-controller="MyController">
+    <h1>Hello {{ clock.now }}!</h1>
+</div>
+<script type="text/javascript">
+    function MyController($scope) {
+        $scope.clock = {
+            now:new Date()
+        };
+        var updateClock = function() {
+            $scope.clock.now = new Date();
+        };
+        setInterval(function() {
+            $scope.$apply(updateClock);
+        }, 1000);
+        updateClock();
+    };
+</script>
+</body>
+</html>
+```
 
 ## AngularJS模板
 静态模板
 
 ```
-`<!doctype html>`
-`<html lang="en" ng-app>`
-  `<head>`
-    `<meta charset="utf-8">`
-    `<title>Google Phone Gallery</title>`
-    `<script src="bower_components/angular/angular.js"></script>`
-  `</head>`
-  `<body>`
+<!doctype html>
+<html lang="en" ng-app>
+  <head>
+    <meta charset="utf-8">
+    <title>Google Phone Gallery</title>
+    <script src="bower_components/angular/angular.js"></script>
+  </head>
+  <body>
+    <ul>
+      <li>
+        <span>Nexus S</span>
+        <p>
+          Fast just got faster with Nexus S.
+        </p>
+      </li>
+      <li>
+        <span>Motorola XOOM™ with Wi-Fi</span>
+        <p>
+          The Next, Next Generation tablet.
+        </p>
+      </li>
+    </ul>
 
-    `<ul>`
-      `<li>`
-        `<span>Nexus S</span>`
-        `<p>`
-          `Fast just got faster with Nexus S.`
-        `</p>`
-      `</li>`
-      `<li>`
-        `<span>Motorola XOOM™ with Wi-Fi</span>`
-        `<p>`
-          `The Next, Next Generation tablet.`
-        `</p>`
-      `</li>`
-    `</ul>`
-
-  `</body>`
-`</html>`
+  </body>
+</html>
 
 ```
 
