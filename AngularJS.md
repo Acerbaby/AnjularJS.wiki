@@ -129,55 +129,59 @@
 ng-repeat会根据filter过滤器生成的数据自动更新视图。及时可见。
 
 
-```<!DOCTYPE html>```
-```<html lang="en">```
-```<head>```
-    ```<meta charset="UTF-8">```
-    ```<title>Google phone Gallery:{{query}}</title>```
-    ```<script src="//code.angularjs.org/snapshot/angular.min.js"></script>```
-    ```<script>```
-        ```angular.module('ngAppDemo', []).controller('ngAppDemoController', function($scope) {```
-            ```$scope.a = 1;```
-            ```$scope.b = 2;```
-            ```$scope.hello='hello word';```
-            ```$scope.phones=[```
-                ```{"name": "Nexus S",```
-                    ```"snippet": "Fast just got faster with Nexus S.",```
-                    ```"age": 0},```
-                ```{"name": "Motorola XOOM™ with Wi-Fi",```
-                    ```"snippet": "The Next, Next Generation tablet.",```
-                    ```"age": 1},```
-                ```{"name": "MOTOROLA XOOM™",```
-                    ```"snippet": "The Next, Next Generation tablet.",```
-                    ```"age": 2}```
-            ```];```
-            ```$scope.orderProp = 'age';```
-        ```});```
-    ```</script>```
-```</head>```
-```<body ng-app="ngAppDemo">```
-```<div class="container-fluid">```
-    ```<div class="row-fluid">```
-        ```<div class="span2">```
-            ```<!--Sidebar content-->```
+```
 
-            ```Search: <input ng-model="query">```
-        ```</div>```
-        ```<div class="span10">```
-            ```<!--Body content-->```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Google phone Gallery:{{query}}</title>
+    <script src="//code.angularjs.org/snapshot/angular.min.js"></script>
+    <script>
+        angular.module('ngAppDemo', []).controller('ngAppDemoController', function($scope) {
+            $scope.a = 1;
+            $scope.b = 2;
+            $scope.hello='hello word';
+            $scope.phones=[
+                {"name": "Nexus S",
+                    "snippet": "Fast just got faster with Nexus S.",
+                    "age": 0},
+                {"name": "Motorola XOOM™ with Wi-Fi",
+                    "snippet": "The Next, Next Generation tablet.",
+                    "age": 1},
+                {"name": "MOTOROLA XOOM™",
+                    "snippet": "The Next, Next Generation tablet.",
+                    "age": 2}
+            ];
+            $scope.orderProp = 'age';
+        });
+    </script>
+</head>
+<body ng-app="ngAppDemo">
+<div class="container-fluid">
+    <div class="row-fluid">
+        <div class="span2">
+            <!--Sidebar content-->
 
-            ```<ul class="phones">```
-                ```<li ng-repeat="phone in phones | filter:query">```
-                    ```{{phone.name}}```
-                    ```<p>{{phone.snippet}}</p>```
-                ```</li>```
-            ```</ul>```
+            Search: <input ng-model="query">
+        </div>
+        <div class="span10">
+            <!--Body content-->
 
-        ```</div>```
-    ```</div>```
-```</div>```
-```</body>```
-```</html>```
+            <ul class="phones">
+                <li ng-repeat="phone in phones | filter:query">
+                    {{phone.name}}
+                    <p>{{phone.snippet}}</p>
+                </li>
+            </ul>
+
+        </div>
+    </div>
+</div
+</body>
+</html>
+
+```
 
 ## 双向绑定---实现排序和搜索
 单向绑定和双向绑定的区别，
