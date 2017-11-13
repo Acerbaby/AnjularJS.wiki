@@ -6,6 +6,7 @@
 ## AnjularJS数据绑定
 单向绑定（ng-bind）和双向绑定（ng-moudel）
 下面实例中的 {{ clock.now  }} 表达式是一个 AngularJS 数据绑定表达式。也可通过ng-moudel绑定数据，例如ng-model="firstName" 
+
 `
 <!--时钟案例-->
 <!DOCTYPE html>
@@ -66,9 +67,12 @@
 
   </body>
 </html>
+
 `
+
 动态模板
 当应用启动之后， 有一个根作用域被创建出来，而控制器的作用域是根作用域的一个典型后继。这个控制器的作用域对所有<body ng-controller="PhoneListCtrl">标记内部的数据绑定有效。
+
 `
 <!DOCTYPE html>
 <html lang="en">
@@ -119,11 +123,13 @@
 <p>Nothing here {{ 'yet' +'!'}}</p>
 </body>
 </html>
+
 `
 ## AngularJS迭代器
 添加搜索框功能(<input>)，并且使用AngularJS的$filter函数来处理ngRepeat指令的输入。
 在以下代码中，用户在输入框输入的数据名字成为query，会立刻作为列表迭代器（phone in phones | filter:query）的其过滤器的输入，当数据模型引起迭代器输入变化时，迭代器可以高效的反应DOM数据模型的最新状态。
 ng-repeat会根据filter过滤器生成的数据自动更新视图。及时可见。
+
 `
 <!DOCTYPE html>
 <html lang="en">
@@ -174,11 +180,13 @@ ng-repeat会根据filter过滤器生成的数据自动更新视图。及时可�
 </div>
 </body>
 </html>
+
 `
 ## 双向绑定---实现排序和搜索
 单向绑定和双向绑定的区别，
 单向绑定页面没有加载完毕{{deta}}会直接显示到页面上，知道Angular渲染该绑定数据，而ng-bind则是在angular渲染完成之后显示数据。
 双向数据绑定（bi-directional）意味着如果视图改变了某个值，数据模型会通过脏检查观察到这个变化，而如果数据模型改变了某个值，视图也会依据变化重新渲染。用于绑定值会变化的表单元素.
+
 `
 <!DOCTYPE html>
 <html lang="en">
